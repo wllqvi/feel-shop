@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FEEL — дроп-коллекции одежды</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header__container">
+            <a href="#" class="logo">FEEL</a>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="#catalog" class="nav__link">Дроп</a></li>
+                    <li><a href="#about" class="nav__link">О нас</a></li>
+                    <li><a href="#subscribe" class="nav__link">Подписка</a></li>
+                </ul>
+            </nav>
+            <div class="header__icons">
+                <button class="icon-btn" aria-label="Личный кабинет">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </button>
+                <button class="icon-btn cart-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" aria-label="Открыть меню">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero__content">
+                <p class="hero__subtitle">drop 01 · ss'26</p>
+                <h1 class="hero__title">Одежда, в которой есть <span class="accent">чувство</span></h1>
+                <p class="hero__description">FEEL — это не про тренды. Это про то, как ты себя в этом чувствуешь. Лимитки. Малые серии. Только своё.</p>
+                <a href="#catalog" class="btn">Смотреть дроп</a>
+            </div>
+        </section>
+
+        <!-- Каталог -->
+        <section id="catalog" class="catalog section">
+            <div class="container">
+                <h2 class="section__title">Drop 01</h2>
+                <p class="section__subtitle">8 вещей. Один вайб. Успей, пока не разобрали</p>
+                <div class="catalog__grid" id="productGrid"></div>
+            </div>
+        </section>
+
+        <!-- О бренде -->
+        <section id="about" class="about section">
+            <div class="container">
+                <div class="about__wrapper">
+                    <h2 class="section__title">Что такое FEEL</h2>
+                    <p>Не масс-маркет. Не фаст-фэшн. Не для всех.</p>
+                    <p>Каждый дроп — маленькая серия. Носишь — чувствуешь.</p>
+                    <p class="about__note">drop 01 · лимит · только твой вайб</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Подписка -->
+        <section id="subscribe" class="subscribe section">
+            <div class="container">
+                <div class="subscribe__wrapper">
+                    <h2 class="section__title">Дроп-алерт</h2>
+                    <p class="section__subtitle">Узнай первым о новом дропе — за 24 часа до релиза</p>
+                    <form class="subscribe__form" onsubmit="event.preventDefault(); alert('Готово. Следи за почтой.');">
+                        <input type="email" placeholder="твой@email.com" required>
+                        <button type="submit" class="btn">Подписаться</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <p class="footer__logo">FEEL</p>
+                <p class="footer__copyright">© 2026 FEEL. Все права защищены.</p>
+            </div>
+            <div class="footer__info">
+                <p>ИП Фил-Студио</p>
+                <p>ИНН 781234567890</p>
+                <p>ОГРНИП 325780000987654</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Корзина -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer__header">
+            <h3>Корзина</h3>
+            <button class="icon-btn" id="closeCartBtn" aria-label="Закрыть">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-drawer__body" id="cartBody">
+            <p class="cart-empty">Пока пусто. Дроп ждёт.</p>
+        </div>
+        <div class="cart-drawer__footer" id="cartFooter" style="display:none;">
+            <div class="cart-total">
+                <span>Итого</span>
+                <span id="cartTotal">0 ₽</span>
+            </div>
+            <button class="btn btn--full" id="checkoutBtn">Оформить</button>
+        </div>
+    </aside>
+
+    <!-- Оформление заказа -->
+    <div class="modal-overlay" id="checkoutOverlay"></div>
+    <div class="modal" id="checkoutModal">
+        <div class="modal__header">
+            <h3>Оформление</h3>
+            <button class="icon-btn" id="closeCheckoutBtn" aria-label="Закрыть">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <form class="checkout-form" id="checkoutForm">
+            <label>
+                Имя
+                <input type="text" name="name" required placeholder="Как тебя зовут?">
+            </label>
+            <label>
+                Телефон
+                <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+            </label>
+            <label>
+                Адрес
+                <input type="text" name="address" required placeholder="Куда везти?">
+            </label>
+            <button type="submit" class="btn btn--full">Заказать</button>
+        </form>
+        <div class="checkout-success" id="checkoutSuccess" style="display:none;">
+            <h3>Готово</h3>
+            <p>Заказ принят. Скоро свяжемся.</p>
+            <button class="btn btn--full" id="finishBtn">Закрыть</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
